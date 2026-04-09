@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque";
+    --font-body: "Geist Mono";
+    --font-mono: "Geist Mono";
+    --radius: 0.25rem;
+
+    --background: 0.97 0 0;
+    --foreground: 0.12 0 0;
+    --card: 0.99 0 0;
+    --card-foreground: 0.12 0 0;
+    --popover: 0.98 0 0;
+    --popover-foreground: 0.12 0 0;
+
+    --primary: 0.65 0.19 260;
+    --primary-foreground: 0.97 0 0;
+
+    --secondary: 0.25 0 0;
+    --secondary-foreground: 0.9 0 0;
+    --muted: 0.3 0 0;
+    --muted-foreground: 0.6 0 0;
+
+    --accent: 0.8 0.22 130;
+    --accent-foreground: 0.08 0 0;
+
+    --destructive: 0.6 0.25 30;
+    --destructive-foreground: 0.97 0 0;
+
+    --border: 0.88 0 0;
+    --input: 0.92 0 0;
+    --ring: 0.65 0.19 260;
+
+    --chart-1: 0.8 0.22 130;
+    --chart-2: 0.6 0.25 30;
+    --chart-3: 0.65 0.19 260;
+    --chart-4: 0.7 0.2 280;
+    --chart-5: 0.55 0.2 20;
+
+    --sidebar: 0.96 0 0;
+    --sidebar-foreground: 0.12 0 0;
+    --sidebar-primary: 0.65 0.19 260;
+    --sidebar-primary-foreground: 0.97 0 0;
+    --sidebar-accent: 0.8 0.22 130;
+    --sidebar-accent-foreground: 0.08 0 0;
+    --sidebar-border: 0.88 0 0;
+    --sidebar-ring: 0.65 0.19 260;
+  }
+
+  .dark {
+    --background: 0.07 0 0;
+    --foreground: 0.92 0 0;
+    --card: 0.11 0 0;
+    --card-foreground: 0.92 0 0;
+    --popover: 0.14 0 0;
+    --popover-foreground: 0.92 0 0;
+
+    --primary: 0.82 0.18 195;
+    --primary-foreground: 0.07 0 0;
+
+    --secondary: 0.16 0 0;
+    --secondary-foreground: 0.8 0 0;
+    --muted: 0.18 0 0;
+    --muted-foreground: 0.48 0 0;
+
+    --accent: 0.82 0.18 195;
+    --accent-foreground: 0.07 0 0;
+
+    --destructive: 0.62 0.24 25;
+    --destructive-foreground: 0.92 0 0;
+
+    --border: 0.2 0 0;
+    --input: 0.16 0 0;
+    --ring: 0.82 0.18 195;
+
+    /* neon semantic tokens */
+    --neon-cyan: 0.82 0.18 195;
+    --neon-green: 0.82 0.22 145;
+    --neon-red: 0.62 0.24 25;
+    --neon-yellow: 0.85 0.18 90;
+
+    --chart-1: 0.82 0.22 145;
+    --chart-2: 0.62 0.24 25;
+    --chart-3: 0.82 0.18 195;
+    --chart-4: 0.7 0.2 280;
+    --chart-5: 0.55 0.2 20;
+
+    --sidebar: 0.11 0 0;
+    --sidebar-foreground: 0.92 0 0;
+    --sidebar-primary: 0.82 0.18 195;
+    --sidebar-primary-foreground: 0.07 0 0;
+    --sidebar-accent: 0.82 0.22 145;
+    --sidebar-accent-foreground: 0.07 0 0;
+    --sidebar-border: 0.2 0 0;
+    --sidebar-ring: 0.82 0.18 195;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .text-data {
+    @apply font-mono text-sm font-semibold tabular-nums;
+  }
+
+  .text-ticker {
+    @apply font-mono text-xs font-medium uppercase tracking-wider;
+  }
+
+  .border-accent-subtle {
+    @apply border border-accent/30;
+  }
+
+  .shadow-card {
+    @apply shadow-sm;
+  }
+
+  /* Neon color utilities */
+  .text-neon-cyan {
+    color: oklch(var(--neon-cyan));
+  }
+  .text-neon-green {
+    color: oklch(var(--neon-green));
+  }
+  .text-neon-red {
+    color: oklch(var(--neon-red));
+  }
+  .text-neon-yellow {
+    color: oklch(var(--neon-yellow));
+  }
+  .bg-neon-cyan {
+    background-color: oklch(var(--neon-cyan));
+  }
+  .bg-neon-green {
+    background-color: oklch(var(--neon-green));
+  }
+  .bg-neon-red {
+    background-color: oklch(var(--neon-red));
+  }
+  .bg-neon-yellow\/5 {
+    background-color: oklch(var(--neon-yellow) / 0.05);
+  }
+  .bg-neon-yellow\/10 {
+    background-color: oklch(var(--neon-yellow) / 0.1);
+  }
+  .border-neon-cyan {
+    border-color: oklch(var(--neon-cyan));
+  }
+  .border-neon-green {
+    border-color: oklch(var(--neon-green));
+  }
+  .border-neon-red {
+    border-color: oklch(var(--neon-red));
+  }
+  .border-neon-yellow\/20 {
+    border-color: oklch(var(--neon-yellow) / 0.2);
+  }
+  .glow-cyan {
+    box-shadow: 0 0 12px oklch(var(--neon-cyan) / 0.4);
+  }
+  .glow-green {
+    box-shadow: 0 0 12px oklch(var(--neon-green) / 0.4);
+  }
+  .glow-red {
+    box-shadow: 0 0 12px oklch(var(--neon-red) / 0.4);
+  }
+  .neon-border-l-cyan {
+    border-left: 3px solid oklch(var(--neon-cyan));
+  }
+  .neon-border-l-green {
+    border-left: 3px solid oklch(var(--neon-green));
+  }
+  .neon-border-l-red {
+    border-left: 3px solid oklch(var(--neon-red));
+  }
+
+  /* Table row hover */
+  .table-row-hover {
+    @apply hover:bg-muted/60 transition-colors duration-150;
+  }
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+}

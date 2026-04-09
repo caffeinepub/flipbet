@@ -1,0 +1,26 @@
+{
+  "overview": "A crypto market cap betting app where users stake ckBTC on coins to overtake rivals in the top 100 rankings. Every 5 minutes, rankings are checked and flips detected — when a coin jumps over any higher-ranked coin, bettors on the winner split the losers' stakes proportionally. Sign in with Internet Identity, deposit ckBTC, track your bets, and withdraw your winnings.",
+  "features": [
+    "Sign in with Internet Identity",
+    "Live top 100 coins ranked by market cap, updated every 5 minutes",
+    "Bet ckBTC on any coin to flip (overtake) any coin ranked above it",
+    "Proportional payout distribution when a flip occurs",
+    "Active stakes locked until resolved — no early withdrawal",
+    "Withdraw resolved winnings to your ckBTC wallet",
+    "Bet history with outcomes and timestamps",
+    "Leaderboard of top 10 bettors by total winnings",
+    "Unique ckBTC deposit address per user"
+  ],
+  "category": "finance-crypto",
+  "tags": [
+    "crypto",
+    "betting",
+    "ckbtc",
+    "market-cap",
+    "defi",
+    "leaderboard",
+    "internet-identity",
+    "icp"
+  ],
+  "last_updated": "2026-04-08T15:04:38.624Z"
+}

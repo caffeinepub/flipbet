@@ -1,0 +1,92 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   balance: Satoshis;
+   depositAddress: text;
+   name: text;
+   totalWinnings: Satoshis;
+ };
+type UserId = principal;
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type Satoshis = nat;
+type LeaderboardEntry = 
+ record {
+   name: text;
+   rank: nat;
+   totalWinnings: Satoshis;
+   userId: UserId;
+ };
+type CoinId = text;
+type Coin = 
+ record {
+   id: CoinId;
+   marketCap: float64;
+   name: text;
+   rank: nat;
+   ticker: text;
+   updatedAt: Timestamp;
+ };
+type BetStatus = 
+ variant {
+   active;
+   lost;
+   won;
+ };
+type BetRecord = 
+ record {
+   amount: Satoshis;
+   coinId: CoinId;
+   coinName: text;
+   coinTicker: text;
+   id: BetId;
+   placedAt: Timestamp;
+   status: BetStatus;
+   winnings: Satoshis;
+ };
+type BetId = nat;
+service : {
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  getActiveBetsForCoin: (coinId: CoinId) -> (vec BetRecord) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getDepositAddress: () -> (text) query;
+  getLeaderboard: () -> (vec LeaderboardEntry) query;
+  getMyBets: () -> (vec BetRecord) query;
+  getOrCreateProfile: (name: text) -> (UserProfile);
+  getTopCoins: () -> (vec Coin) query;
+  isCallerAdmin: () -> (bool) query;
+  placeBet: (coinId: CoinId, amount: Satoshis) -> (BetRecord);
+  refreshMarketData: () -> ();
+  runSettlement: () -> ();
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  withdraw: (toAddress: text, amount: Satoshis) -> ();
+}
